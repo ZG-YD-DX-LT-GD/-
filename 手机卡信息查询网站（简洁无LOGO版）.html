@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手机卡信息查询系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #2c5aa0 0%, #4a90e2 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .operators-section {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .operator-card {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 22%;
+        }
+        
+        .operator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cmcc { 
+            background: linear-gradient(135deg, #f0f8ff 0%, #d9e7ff 100%);
+            border: 2px solid #2c5aa0;
+        }
+        
+        .cucc { 
+            background: linear-gradient(135deg, #fff0f0 0%, #ffd9d9 100%);
+            border: 2px solid #d81e06;
+        }
+        
+        .ct { 
+            background: linear-gradient(135deg, #f0fff0 0%, #d9ffd9 100%);
+            border: 2px solid #00a854;
+        }
+        
+        .cbn { 
+            background: linear-gradient(135deg, #f5f0ff 0%, #e6d9ff 100%);
+            border: 2px solid #722ed1;
+        }
+        
+        .query-section {
+            padding: 30px;
+        }
+        
+        .query-form {
+            background-color: #f9fafc;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #4a90e2;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+        
+        .query-button {
+            background: linear-gradient(90deg, #4a90e2 0%, #2c5aa0 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+            display: block;
+            width: 100%;
+        }
+        
+        .query-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+        
+        .result-section {
+            background-color: #f9fafc;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #eaeaea;
+        }
+        
+        .result-section h3 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .result-table th {
+            background-color: #4a90e2;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .result-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .result-table tr:hover {
+            background-color: #f5f9ff;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .operator-name {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .operator-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .operators-title {
+            text-align: center;
+            padding: 20px 0 10px 0;
+            color: #333;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .operators-section {
+                flex-wrap: wrap;
+            }
+            
+            .operator-card {
+                width: 48%;
+                margin-bottom: 15px;
+            }
+            
+            .container {
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>手机卡信息查询系统</h1>
+            <p>安全查询您的手机卡办理信息</p>
+        </div>
+        
+        <div class="operators-title">支持运营商</div>
+        
+        <div class="operators-section">
+            <div class="operator-card cmcc">
+                <div class="operator-name">中国移动</div>
+                <div class="operator-desc">China Mobile</div>
+            </div>
+            
+            <div class="operator-card cucc">
+                <div class="operator-name">中国联通</div>
+                <div class="operator-desc">China Unicom</div>
+            </div>
+            
+            <div class="operator-card ct">
+                <div class="operator-name">中国电信</div>
+                <div class="operator-desc">China Telecom</div>
+            </div>
+            
+            <div class="operator-card cbn">
+                <div class="operator-name">中国广电</div>
+                <div class="operator-desc">China Broadcast Network</div>
+            </div>
+        </div>
+        
+        <div class="query-section">
+            <div class="query-form">
+                <h3>查询信息</h3>
+                <div class="form-group">
+                    <label for="name">姓名：</label>
+                    <input type="text" id="name" placeholder="请输入您的姓名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">手机号：</label>
+                    <input type="tel" id="phone" placeholder="请输入您的手机号码">
+                </div>
+                
+                <button class="query-button" onclick="queryInfo()">查询手机卡信息</button>
+            </div>
+            
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h3>查询结果</h3>
+                <table class="result-table">
+                    <thead>
+                        <tr>
+                            <th>信息类型</th>
+                            <th>详细信息</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>查询姓名</strong></td>
+                            <td id="resultName">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>查询手机号</strong></td>
+                            <td id="resultQueryPhone">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>办理手机号</strong></td>
+                            <td id="resultCardPhone">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ICCID号</strong></td>
+                            <td id="resultICCID">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>运营商</strong></td>
+                            <td id="resultOperator">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>查询时间</strong></td>
+                            <td id="resultTime">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 手机卡信息查询系统 | 本系统仅供查询使用，请妥善保管个人信息</p>
+        </div>
+    </div>
+
+    <script>
+        // 模拟数据库数据
+        const database = [
+            {
+                name: "唐雪",
+                queryPhone: "18211893685",
+                cardPhone: "19837883710",
+                iccid: "898607A316268A008904",
+                operator: "中国移动"
+            },
+            {
+                name: "张三",
+                queryPhone: "13800138000",
+                cardPhone: "13912345678",
+                iccid: "89860118801234567890",
+                operator: "中国联通"
+            },
+            {
+                name: "李四",
+                queryPhone: "15987654321",
+                cardPhone: "18812345678",
+                iccid: "89860315781234567891",
+                operator: "中国电信"
+            },
+            {
+                name: "王五",
+                queryPhone: "15612345678",
+                cardPhone: "19987654321",
+                iccid: "898606B216268B008905",
+                operator: "中国广电"
+            }
+        ];
+        
+        function queryInfo() {
+            const nameInput = document.getElementById('name').value.trim();
+            const phoneInput = document.getElementById('phone').value.trim();
+            const resultSection = document.getElementById('resultSection');
+            
+            // 简单的验证
+            if (!nameInput || !phoneInput) {
+                alert('请输入姓名和手机号！');
+                return;
+            }
+            
+            if (!/^1[3-9]\d{9}$/.test(phoneInput)) {
+                alert('请输入正确的手机号码格式！');
+                return;
+            }
+            
+            // 查找匹配的记录
+            let foundRecord = null;
+            for (const record of database) {
+                if (record.name === nameInput && record.queryPhone === phoneInput) {
+                    foundRecord = record;
+                    break;
+                }
+            }
+            
+            if (foundRecord) {
+                // 更新结果表格
+                document.getElementById('resultName').textContent = foundRecord.name;
+                document.getElementById('resultQueryPhone').textContent = foundRecord.queryPhone;
+                document.getElementById('resultCardPhone').textContent = foundRecord.cardPhone;
+                document.getElementById('resultICCID').textContent = foundRecord.iccid;
+                document.getElementById('resultOperator').textContent = foundRecord.operator;
+                
+                // 设置当前时间
+                const now = new Date();
+                const timeString = now.toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                document.getElementById('resultTime').textContent = timeString;
+                
+                // 显示结果区域
+                resultSection.style.display = 'block';
+                
+                // 滚动到结果区域
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                alert('未找到匹配的记录，请输入正确的姓名和手机号！');
+                resultSection.style.display = 'none';
+            }
+        }
+        
+        // 为输入框添加回车键查询功能
+        document.getElementById('name').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') queryInfo();
+        });
+        
+        document.getElementById('phone').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') queryInfo();
+        });
+    </script>
+</body>
+</html>
